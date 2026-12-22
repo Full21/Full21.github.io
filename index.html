@@ -696,7 +696,7 @@
     .proj-media-stack {
       position: absolute;
       right: 12px;
-      bottom: 12px;
+      top: 12px;
       z-index: 2;
       font-family: var(--mono);
       font-size: .62rem;
@@ -707,6 +707,13 @@
       padding: 5px 9px;
       border-radius: 999px;
     }
+
+    /* Pendant la lecture, rien ne recouvre la vidéo */
+    .proj-media-label,
+    .proj-media-stack { transition: opacity .25s; pointer-events: none; }
+    .proj-media.en-lecture::after,
+    .proj-media.en-lecture .proj-media-label,
+    .proj-media.en-lecture .proj-media-stack { opacity: 0; }
 
     .proj-card.has-video:hover .proj-media video {
       filter: brightness(1.08);
@@ -1435,8 +1442,8 @@
         <div class="proj-card has-video reveal">
           <div class="proj-media">
             <video class="project-video" controls muted playsinline preload="metadata"
-              poster="videos/posters/graphe-et-algo-demo.jpg" aria-label="Démo vidéo du projet GrapheEtAlgo">
-              <source src="videos/graphe-et-algo-demo.mp4" type="video/mp4">
+              poster="videos/posters/graphe-et-algo-demo.jpg?v=2" aria-label="Démo vidéo du projet GrapheEtAlgo">
+              <source src="videos/graphe-et-algo-demo.mp4?v=2" type="video/mp4">
               Votre navigateur ne supporte pas la lecture vidéo.
             </video>
             <div class="proj-media-label">Démo vidéo</div>
@@ -1460,7 +1467,7 @@
               <span class="proj-featured">Algorithmes</span>
               <span class="proj-featured">Java Swing</span>
             </div>
-            <div class="video-note">▶ La vidéo valorise la partie visuelle, les algorithmes et le cas concret du RER.
+            <div class="video-note">▶ La vidéo montre la création d’un graphe, Dijkstra, Tarjan, le réseau RER et le diagramme de Gantt.
             </div>
           </div>
         </div>
@@ -1489,13 +1496,13 @@
 
         <div class="proj-card has-video reveal">
           <div class="proj-media">
-            <video class="project-video" controls muted playsinline preload="metadata"
-              poster="videos/posters/acadnotify-demo.jpg" aria-label="Démo vidéo du projet AcadNotify">
-              <source src="videos/acadnotify-demo.mp4" type="video/mp4">
+            <video class="project-video" controls playsinline preload="metadata"
+              poster="videos/posters/acadnotify-demo.jpg?v=2" aria-label="Démo vidéo du projet AcadNotify">
+              <source src="videos/acadnotify-demo.mp4?v=2" type="video/mp4">
               Votre navigateur ne supporte pas la lecture vidéo.
             </video>
             <div class="proj-media-label">Démo vidéo</div>
-            <div class="proj-media-stack">Première version</div>
+            <div class="proj-media-stack">Spring Boot · React · PostgreSQL</div>
           </div>
           <div class="proj-top">
             <div class="proj-lang">Spring Boot · React · 2025 — 2026</div>
@@ -1514,15 +1521,15 @@
               <span class="proj-featured">Code privé</span>
               <span class="proj-featured">En ligne</span>
             </div>
-            <div class="video-note">▶ La vidéo montre la première version du projet, avant la refonte.</div>
+            <div class="video-note">▶ La vidéo présente la plateforme actuelle : bulletins, paiements, espace parents et tableau de bord. Données de démonstration, avec le son.</div>
           </div>
         </div>
 
         <div class="proj-card has-video reveal">
           <div class="proj-media">
             <video class="project-video" controls muted playsinline preload="metadata"
-              poster="videos/posters/jeu-de-dames-demo.jpg" aria-label="Démo vidéo du jeu de dames">
-              <source src="videos/jeu-de-dames-demo.mp4" type="video/mp4">
+              poster="videos/posters/jeu-de-dames-demo.jpg?v=2" aria-label="Démo vidéo du jeu de dames">
+              <source src="videos/jeu-de-dames-demo.mp4?v=2" type="video/mp4">
               Votre navigateur ne supporte pas la lecture vidéo.
             </video>
             <div class="proj-media-label">Démo vidéo</div>
@@ -1546,15 +1553,15 @@
               <span class="proj-featured">POO</span>
               <span class="proj-featured">Jeu</span>
             </div>
-            <div class="video-note">▶ La vidéo montre l'interface de jeu et la logique de déplacement.</div>
+            <div class="video-note">▶ La vidéo montre une partie à deux : prises obligatoires, rafles, promotion en dame et sauvegarde.</div>
           </div>
         </div>
 
         <div class="proj-card has-video reveal">
           <div class="proj-media">
             <video class="project-video" controls muted playsinline preload="metadata"
-              poster="videos/posters/calculatrice-demo.jpg" aria-label="Démo vidéo de la calculatrice scientifique">
-              <source src="videos/calculatrice-demo.mp4" type="video/mp4">
+              poster="videos/posters/calculatrice-demo.jpg?v=2" aria-label="Démo vidéo de la calculatrice scientifique">
+              <source src="videos/calculatrice-demo.mp4?v=2" type="video/mp4">
               Votre navigateur ne supporte pas la lecture vidéo.
             </video>
             <div class="proj-media-label">Démo vidéo</div>
@@ -1578,7 +1585,7 @@
               <span class="proj-featured">MVC</span>
               <span class="proj-featured">Java Swing</span>
             </div>
-            <div class="video-note">▶ La vidéo montre les calculs essentiels et les fonctions scientifiques.</div>
+            <div class="video-note">▶ La vidéo montre les priorités de calcul, la racine, le PGCD, le PPCM, le cosinus et la gestion des erreurs.</div>
           </div>
         </div>
 
@@ -1802,6 +1809,12 @@
       const cursor = document.querySelector('.t-cmd .highlight');
       if (cursor) cursor.style.opacity = cursor.style.opacity === '0' ? '1' : '0';
     }, 600);
+
+    document.querySelectorAll('.project-video').forEach(v => {
+      const cadre = v.closest('.proj-media');
+      v.addEventListener('play', () => cadre.classList.add('en-lecture'));
+      v.addEventListener('pause', () => cadre.classList.remove('en-lecture'));
+    });
   </script>
 </body>
 
